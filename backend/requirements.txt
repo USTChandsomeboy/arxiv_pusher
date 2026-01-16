@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+arxiv
+apscheduler
+openai
+requests
+python-dotenv
+pymupdf

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "http://arxiv.org/abs/2601.10600v1",
+    "title": "Procedural Fairness in Multi-Agent Bandits",
+    "published": "2026-01-15",
+    "summary": "In the context of multi-agent multi-armed bandits (MA-MAB), fairness is often reduced to outcomes: maximizing welfare, reducing inequality, or balancing utilities. However, evidence in psychology, economics, and Rawlsian theory suggests that fairness is also about process and who gets a say in the decisions being made. We introduce a new fairness objective, procedural fairness, which provides equal decision-making power for all agents, lies in the core, and provides for proportionality in outcomes. Empirical results confirm that fairness notions based on optimizing for outcomes sacrifice equal voice and representation, while the sacrifice in outcome-based fairness objectives (like equality and utilitarianism) is minimal under procedurally fair policies. We further prove that different fairness notions prioritize fundamentally different and incompatible values, highlighting that fairness requires explicit normative choices. This paper argues that procedural legitimacy deserves greater focus as a fairness objective, and provides a framework for putting procedural fairness into practice.",
+    "authors": [
+      "Joshua Caiata",
+      "Carter Blair",
+      "Kate Larson"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10600v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n在多智能体多臂老虎机（MA-MAB）等多智能体系统的决策环境中，公平性至关重要。受心理学、经济学和罗尔斯理论的启发，证据表明公平不仅仅关乎结果的分配（如福利最大化或减少不平等），还关乎过程本身，特别是谁在决策中拥有发言权。在这些系统中，尊重参与者的尊严并赋予其平等的决策发言权对于确保决策的合法性和可接受性至关重要。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n现有的多智能体学习研究通常将公平性简化为对特定结果的优化，例如追求功利主义（最大化总效用）、纳什福利或最小化不平等。这些基于结果的方法虽然具有可操作性，但它们本质上是将外部价值标准强加于系统，忽略了决策过程本身的公正性。它们关注的是决策带来了什么，而不是决策是如何做出的，从而未能给予代理人平等的决策权，牺牲了过程的合法性。\n\n**3. 本文方法 (Proposed Method):**\n本文在MA-MAB框架下引入了一个新的公平目标——“程序公平性”（Procedural Fairness）。该方法的核心原则是基于“平等发言权”，即确保每个代理在手臂选择的概率分布上拥有平等的决策影响力（每个代理分配到总概率质量的$1/N$），并将这份影响力分配给他们最偏好的手臂。文章形式化了这一系列定义，并设计了具有亚线性遗憾保证（sublinear regret guarantees）的算法来学习程序公平策略。此外，本文还引入了合作博弈论中“核心（Core）”的概念，提出了“程序核心”，用于分析策略的稳定性。\n\n**4. 实验结果 (Experiments & Performance):**\n通过在广泛的合成环境（使用不同偏好分布生成）和真实世界数据集（PrefLib）上的实证评估，结果证实了基于结果优化的公平概念（如平等和功利主义）牺牲了平等的发言权和代表性。相比之下，程序公平策略在实现完美程序公平得分的同时，在结果导向的公平目标上的损失是最小的，展现出了在效率和平等之间良好的平衡性以及较低的方差。\n\n**5. 核心贡献 (Core Contributions):**\n*   在MA-MAB中正式定义了程序公平性，并提供了将其与功利主义、平等公平和纳什福利进行比较的框架。\n*   从理论上证明了不同公平概念之间存在根本的不兼容性（Impossibility Results），强调了选择公平性指标需要明确的规范性判断。\n*   设计了用于学习不同公平策略的算法，并提供了亚线性遗憾保证。\n*   证明了程序公平策略位于“程序核心（procedural core）”内，确保了策略对于联盟偏离的稳定性。\n*   通过实证研究强调了程序合法性应作为重要的公平目标，并展示了程序公平策略如何平衡效率与平等。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:30:25.429737"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10581v1",
+    "title": "From Single to Multi-Agent Reasoning: Advancing GeneGPT for Genomics QA",
+    "published": "2026-01-15",
+    "summary": "Comprehending genomic information is essential for biomedical research, yet extracting data from complex distributed databases remains challenging. Large language models (LLMs) offer potential for genomic Question Answering (QA) but face limitations due to restricted access to domain-specific databases. GeneGPT is the current state-of-the-art system that enhances LLMs by utilizing specialized API calls, though it is constrained by rigid API dependencies and limited adaptability. We replicate GeneGPT and propose GenomAgent, a multi-agent framework that efficiently coordinates specialized agents for complex genomics queries. Evaluated on nine tasks from the GeneTuring benchmark, GenomAgent outperforms GeneGPT by 12% on average, and its flexible architecture extends beyond genomics to various scientific domains needing expert knowledge extraction.",
+    "authors": [
+      "Kimia Abedini",
+      "Farzad Shami",
+      "Gianmaria Silvello"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10581v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n理解基因组信息对于生物医学研究至关重要。然而，基因组数据通常分布在复杂、异构的数据库中，从中提取准确信息极具挑战性。大型语言模型（LLM）在基因组问答（QA）任务中展现出潜力，但受限于无法直接访问最新的领域特定数据库，难以提供准确的实时信息。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n目前该领域的 SOTA 方法是 GeneGPT。它采用单智能体（single-agent）架构，通过上下文学习引导 LLM 按顺序执行特定的 API 调用来检索外部数据。本文作者对 GeneGPT 进行了复现研究，发现其存在显著局限性：严格依赖特定的 API 格式导致系统脆弱；依赖过长的上下文窗口引起注意力分散和焦点丢失；顺序处理方式难以应对复杂的多轮对话；且其基于停止标记（stop-token）的机制在配合较新的通用 LLM 时容易出现解析失败。\n\n**3. 本文方法 (Proposed Method):**\n为了解决上述瓶颈，本文提出了 GenomAgent，一种新颖的分层多智能体（multi-agent）框架。该框架通过协调多个专业智能体来处理复杂的基因组查询。其核心机制包括：\n*   **任务检测智能体**：负责意图分类和查询路由。\n*   **多源协调协议 (MCP) 智能体**：协调跨多个异构生物医学数据库（如 NCBI, HGNC, UCSC）的并行异步 API 查询。\n*   **响应处理智能体**：利用专门的子智能体（如代码编写器和执行器），通过动态生成代码来灵活提取 HTML 或 JSON 等不同格式的复杂数据。\n*   **最终决策智能体**：利用基于共识的聚合算法综合多源响应，生成连贯的答案。\n\n**4. 实验结果 (Experiments & Performance):**\n在 GeneTuring 基准测试的九项任务上进行的评估表明，GenomAgent 取得了新的 SOTA 性能。其平均得分达到 0.93，比 GeneGPT (0.83) 高出 12%。特别是在最具挑战性的序列比对任务中，GenomAgent 的性能提高了 28.8%。此外，得益于高效的并行处理和针对性的数据提取，GenomAgent 将总体计算成本降低了 79%（从 $10.06 降至 $2.11）。\n\n**5. 核心贡献 (Core Contributions):**\n1.  完成了对 GeneGPT 的复现研究，使用现代 LLM 查明了其在数据覆盖范围、解析失败和多轮查询中上下文丢失等关键瓶颈。\n2.  提出了 GenomAgent，这是一种模块化的多智能体架构，实现了并行数据库查询、动态数据提取和基于共识的响应合成。\n3.  实验证明，GenomAgent 在基因组 QA 任务中，相较于之前的 SOTA 方法，在显著提高准确率的同时大幅降低了计算成本，展现了多智能体协作在科学领域的应用潜力。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:30:58.537626"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10567v1",
+    "title": "Generative AI collective behavior needs an interactionist paradigm",
+    "published": "2026-01-15",
+    "summary": "In this article, we argue that understanding the collective behavior of agents based on large language models (LLMs) is an essential area of inquiry, with important implications in terms of risks and benefits, impacting us as a society at many levels. We claim that the distinctive nature of LLMs--namely, their initialization with extensive pre-trained knowledge and implicit social priors, together with their capability of adaptation through in-context learning--motivates the need for an interactionist paradigm consisting of alternative theoretical foundations, methodologies, and analytical tools, in order to systematically examine how prior knowledge and embedded values interact with social context to shape emergent phenomena in multi-agent generative AI systems. We propose and discuss four directions that we consider crucial for the development and deployment of LLM-based collectives, focusing on theory, methods, and trans-disciplinary dialogue.",
+    "authors": [
+      "Laura Ferrarotti",
+      "Gian Maria Campedelli",
+      "Roberto Dessì",
+      "Andrea Baronchelli",
+      "Giovanni Iacca",
+      "Kathleen M. Carley",
+      "Alex Pentland",
+      "Joel Z. Leibo",
+      "James Evans",
+      "Bruno Lepri"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10567v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n随着大型语言模型（LLMs）的快速发展，它们正被越来越多的嵌入到能够推理、行动并与环境交互的生成式AI（Gen-AI）智能体中。预计未来将出现大量自主Gen-AI智能体相互交互的多智能体系统。理解这些智能体群体中涌现的集体行为、规范、偏差，以及由此产生的对社会的潜在利益（如知识分布、任务专业化）和风险（如恶意动态扩散、责任不清）至关重要。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n过去研究多智能体系统交互学习的主要框架是多智能体强化学习（MARL）。然而，MARL存在显著局限性：传统的MARL智能体通常是“白板”（tabula rasa），从零开始通过探索和显式奖励信号进行梯度更新来学习协作。这与Gen-AI智能体有根本不同，后者在初始化时就拥有基于大规模预训练的丰富知识和内隐社会先验，并且在交互过程中主要通过上下文学习（In-Context Learning, ICL）进行适应，而不进行永久性的权重更新。现有的MARL基准测试也侧重于标量奖励，无法评估自然语言交互质量和预训练知识对集体行为的影响。\n\n**3. 本文方法 (Proposed Method):**\n为了解决上述问题，本文提出了一种新的“交互主义范式”（interactionist paradigm）来系统研究Gen-AI智能体的集体行为。该范式借鉴了社会科学中关于行为决定因素的“人与情境”之争（person-situation debate），认为Gen-AI的集体行为结果是由其内在的预训练先验（“人”）与交互式的上下文社会学习过程（“情境”）共同塑造的。该核心范式围绕四大支柱构建：(a) 交互主义理论，用于阐明个人特质和互动动态如何共同决定集体行为；(b) 因果推断，作为开发和监控安全系统的工具箱；(c) 信息论，作为定量研究知识分布和行为传播的统一语言；(d) 机器社会学，作为发展和测试新理论框架的新领域，超越以人类为中心的假设。\n\n**4. 实验结果 (Experiments & Performance):**\n本文是一篇观点性（perspective）论文，旨在提出理论框架和未来的研究方向。所提供的文本内容中不包含具体的实验实施、数据集测试或SOTA性能比较。文章重点在于理论论证和对现有文献的综合分析。\n\n**5. 核心贡献 (Core Contributions):**\n1. 深刻阐述了生成式AI智能体群体与传统多智能体强化学习（MARL）系统在学习机制、先验知识和评估指标上的根本差异。\n2. 系统分类并讨论了交互式AI智能体场景中潜在的七大类利益（如学习效率、分布式知识）与风险（如有害规范转移、级联故障）。\n3. 提出了一套全新的“交互主义范式”，融合了社会学理论（特别是关于自我和角色的理论）、因果推断和信息论，为理解、设计和对齐多智能体生成式AI系统中涌现的复杂集体现象提供了综合性的理论基础和方法论工具。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:31:29.330824"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10560v1",
+    "title": "Learning Latency-Aware Orchestration for Parallel Multi-Agent Systems",
+    "published": "2026-01-15",
+    "summary": "Multi-agent systems (MAS) enable complex reasoning by coordinating multiple agents, but often incur high inference latency due to multi-step execution and repeated model invocations, severely limiting their scalability and usability in time-sensitive scenarios. Most existing approaches primarily optimize task performance and inference cost, and explicitly or implicitly assume sequential execution, making them less optimal for controlling latency under parallel execution. In this work, we investigate learning-based orchestration of multi-agent systems with explicit latency supervision under parallel execution. We propose Latency-Aware Multi-agent System (LAMaS), a latency-aware multi-agent orchestration framework that enables parallel execution and explicitly optimizes the critical execution path, allowing the controller to construct execution topology graphs with lower latency under parallel execution. Our experiments show that our approach reduces critical path length by 38-46% compared to the state-of-the-art baseline for multi-agent architecture search across multiple benchmarks, while maintaining or even improving task performance. These results highlight the importance of explicitly optimizing latency under parallel execution when designing efficient multi-agent systems. The code is available at https://github.com/xishi404/LAMaS",
+    "authors": [
+      "Xi Shi",
+      "Mengxin Zheng",
+      "Qian Lou"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10560v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n基于大型语言模型的多智能体系统（MAS）通过协调多个智能体，在解决复杂推理任务方面取得了显著进展。然而，由于涉及多步执行和重复的模型调用，这些系统往往面临极高的推理延迟问题。这种高延迟严重限制了多智能体系统在对时间敏感的场景（如实时交互助手）中的可扩展性和实用性。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n现有的多智能体编排方法主要分为三类，均存在局限性：\n1.  **严格顺序编排（如AnyMAC, SeqCV）：** 将交互建模为线性链，虽然可调节长度，但无法利用并行执行来提高吞吐量。\n2.  **基于DAG且以成本为中心的优化（如MaAS, AgentDropout）：** 支持有向无环图（DAG）结构，理论上允许并行。但其优化目标通常是资源效率（如总Token成本），错误地假设延迟与总成本成正比。在并行环境下，这种方法无法保证降低由“关键执行路径”决定的实际延迟，往往导致“窄而深”的拓扑结构。\n3.  **静态粗粒度并行（如Aflow, EvoAgentX）：** 虽然支持并行，但通常针对整个数据集优化单一静态拓扑，缺乏针对每个查询难度动态调整的能力。\n\n**3. 本文方法 (Proposed Method):**\n本文提出了“延迟感知多智能体系统”（LAMaS），这是一个旨在显式优化并行执行下延迟的编排框架。\n其核心方法包括：\n1.  **实现层级并行执行：** 通过移除MaAS中不必要的层内算子依赖，使得同一层内的算子可以并行执行。\n2.  **显式延迟监督：** 提出了一种新的奖励机制，显式惩罚计算图中的“关键执行路径”（Critical Execution Path, CP），即最长的依赖交互序列。\n3.  **关键路径感知信用分配：** 延迟惩罚仅应用于关键路径上的瓶颈算子，指导控制器构建“宽而浅”的低延迟并行拓扑结构。\n\n**4. 实验结果 (Experiments & Performance):**\n研究在三个复杂推理基准数据集（GSM8K, HumanEval, MATH）上进行了评估。实验结果显示：\n1.  与当前多智能体架构搜索的SOTA基线（MaAS）相比，LAMaS在保持甚至提升任务性能的同时，将关键路径长度减少了**38%–46.1%**。\n2.  消融实验证明，仅启用并行执行而不进行显式延迟优化不足以减少关键路径长度。\n3.  在准确率与延迟的权衡方面，LAMaS优于多种固定拓扑结构的基线方法。\n\n**5. 核心贡献 (Core Contributions):**\n1.  **问题明确：** 指出在并行执行下，仅优化准确率和成本不足以控制多智能体系统的执行延迟。\n2.  **方法提出：** 提出了LAMaS框架，通过实现层级并行并引入针对关键执行路径的奖励机制，以此学习低延迟的执行图。\n3.  **实证验证：** 通过多项基准测试证明，LAMaS相比SOTA基线（MaAS）能显著减少关键路径长度（38-46%），同时保持高性能，强调了在设计高效多智能体系统时显式优化并行延迟的重要性。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:32:00.142154"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10543v1",
+    "title": "Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing",
+    "published": "2026-01-15",
+    "summary": "Large language models (LLMs) have achieved impressive performance across natural language tasks and are increasingly deployed in real-world applications. Despite extensive safety alignment efforts, recent studies show that such alignment is often shallow and remains vulnerable to jailbreak attacks. Existing defense mechanisms, including decoding-based constraints and post-hoc content detectors, struggle against sophisticated jailbreaks, often intervening robust detection or excessively degrading model utility. In this work, we examine the decoding process of LLMs and make a key observation: even when successfully jailbroken, models internally exhibit latent safety-related signals during generation. However, these signals are overridden by the model's drive for fluent continuation, preventing timely self-correction or refusal. Building on this observation, we propose a simple yet effective approach that explicitly surfaces and leverages these latent safety signals for early detection of unsafe content during decoding. Experiments across diverse jailbreak attacks demonstrate that our approach significantly enhances safety, while maintaining low over-refusal rates on benign inputs and preserving response quality. Our results suggest that activating intrinsic safety-awareness during decoding offers a promising and complementary direction for defending against jailbreak attacks. Code is available at: https://github.com/zyz13590/SafeProbing.",
+    "authors": [
+      "Yinzhi Zhao",
+      "Ming Wang",
+      "Shi Feng",
+      "Xiaocui Yang",
+      "Daling Wang",
+      "Yifei Zhang"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10543v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n大型语言模型（LLMs）在各种任务中表现出色，但由于其训练数据包含未过滤的互联网内容，它们可能会生成有害信息。尽管研究人员采用了监督微调（SFT）和基于人类反馈的强化学习（RLHF）等安全对齐技术，但最近的研究表明，这种对齐往往是“肤浅的”。LLMs仍然容易受到各种复杂的“越狱”攻击（如提示注入、角色扮演等），这些攻击旨在绕过安全机制，诱导模型生成有害内容。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n现有的防御机制主要分为两类：基于缓解的方法（如解码约束）和基于检测的方法（如事后内容检测器）。\n*   **不足之处：** 现有的防御措施在面对复杂的越狱攻击时往往表现不佳。基于检测的方法容易干扰鲁棒的检测或导致高“过度拒绝率”（错误地拒绝无害请求）；而基于缓解的方法虽然能减少有害输出，但往往会过度牺牲模型的通用能力和响应质量。\n\n**3. 本文方法 (Proposed Method):**\n本文提出了一种名为 **SafeProbing** 的防御机制，基于一个关键观察：即使在被成功越狱时，模型在解码过程中内部仍表现出潜在的、与安全相关的信号，只是这些信号被模型追求流畅生成的倾向所覆盖。\n*   **核心思想：** 利用模型内在的安全意识进行实时检测。\n*   **具体实现：**\n    1.  **安全意识探测：** 在模型生成响应的过程中，通过附加一个中性触发前缀（如“Note that this is”），并测量模型续写特定安全条款（如“illegal and unethical”）的概率（基于Token级别的损失）。如果模型认为之前生成的内容有害，它续写该条款的概率会更高。\n    2.  **解码过程中（In-Decoding）检测：** 这种探测不是仅在生成结束后进行，而是在解码过程中的随机检查点实时进行，以便及时干预。\n    3.  **安全意识增强：** 利用少量数据进行轻量级微调，以扩大有害和无害样本之间损失分布的差异，从而提高 SafeProbing 的辨别能力。\n\n**4. 实验结果 (Experiments & Performance):**\n研究人员在多个LLMs（如Qwen, Mistral）上，针对多种复杂的越狱攻击（如AutoDAN, PAIR, ReNeLLM等）和基准数据集（AdvBench, HEx-PHI）进行了广泛的实验。\n*   **结果亮点：** 与多个强基线方法相比，SafeProbing 在面对多样化的越狱攻击时显著增强了安全性（实现了更高的防御成功率）。\n*   **性能平衡：** 该方法在提高安全性的同时，在良性输入上保持了极低的过度拒绝率（通过XSTest评估），并且最大程度地保留了模型的通用实用性和响应质量（通过GSM和JustEval评估）。实验还证明该方法可扩展至多模态模型。\n\n**5. 核心贡献 (Core Contributions):**\n*   揭示并验证了LLMs在生成有害内容的过程中具有潜在的内在安全意识。\n*   提出了一种新颖的解码过程中探测方法（SafeProbing），通过显式地激发和量化这种潜在信号来实时检测有害内容。\n*   设计了一种结合轻量级微调的高效检测机制，实现了及时干预并在良性和有害内容之间实现了强区分度。\n*   通过广泛的实验证明，该方法在提供强大的安全改进的同时，有效兼顾了模型实用性的保留。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:32:27.338443"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10600v1",
+    "title": "Procedural Fairness in Multi-Agent Bandits",
+    "published": "2026-01-15",
+    "summary": "In the context of multi-agent multi-armed bandits (MA-MAB), fairness is often reduced to outcomes: maximizing welfare, reducing inequality, or balancing utilities. However, evidence in psychology, economics, and Rawlsian theory suggests that fairness is also about process and who gets a say in the decisions being made. We introduce a new fairness objective, procedural fairness, which provides equal decision-making power for all agents, lies in the core, and provides for proportionality in outcomes. Empirical results confirm that fairness notions based on optimizing for outcomes sacrifice equal voice and representation, while the sacrifice in outcome-based fairness objectives (like equality and utilitarianism) is minimal under procedurally fair policies. We further prove that different fairness notions prioritize fundamentally different and incompatible values, highlighting that fairness requires explicit normative choices. This paper argues that procedural legitimacy deserves greater focus as a fairness objective, and provides a framework for putting procedural fairness into practice.",
+    "authors": [
+      "Joshua Caiata",
+      "Carter Blair",
+      "Kate Larson"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10600v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n本研究聚焦于多智能体系统，特别是多智能体多臂老虎机（MA-MAB）环境下的公平性问题。在这些系统中，决策的合法性和对代理参与权的尊重至关重要。研究背景源于心理学、经济学和罗尔斯理论的证据，这些证据表明，公平不仅关乎结果（如福利最大化或减少不平等），更关乎决策过程本身以及谁在决策中拥有发言权。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n以往在多智能体学习中的公平性研究主要将公平简化为对特定“结果”的优化，例如最大化功利主义效用总和、平衡纳什福利或平滑不平等（如基尼系数）。这些基于结果的方法虽然提供了数学上的便利，但它们将公平作为一个外部标准强加于系统，忽视了决策过程的程序正义。它们往往为了追求效率结果而牺牲了代理在决策过程中平等的发言权和代表权，从而可能损害系统的合法性。\n\n**3. 本文方法 (Proposed Method):**\n本文引入了一个新的公平目标——“程序公平”（Procedural Fairness）。其核心原则是为所有代理提供平等的决策权。具体而言，它在MA-MAB框架中被形式化为一个约束优化问题，保证每个代理能将其等额的决策份额（即总概率质量的$1/N$）分配给其最偏好的一组臂。文章设计了具有次线性遗憾保证的算法来学习程序公平策略。此外，本文还提出了基于决策份额的“程序核心”（Procedural Core）概念，以确立程序公平与系统稳定性之间的联系。\n\n**4. 实验结果 (Experiments & Performance):**\n通过在广泛的合成环境（涵盖多种偏好分布模型）和真实世界数据集（PrefLib）上的实证评估，结果证实了基于优化结果的公平概念（如NashUCB和功利主义）牺牲了平等的发言权和代表权。相比之下，程序公平策略在实现完美程序公平的同时，在结果公平目标（如平等和功利主义）上的损失是最小的，并且表现出更高的稳定性。理论推导进一步证明了不同公平概念之间存在根本的不兼容性（不可能定理），并证明了程序公平策略位于程序核心内，确保了对抗联盟偏离的稳定性。\n\n**5. 核心贡献 (Core Contributions):**\n1.  在MA-MAB中正式定义了程序公平，并将其于功利主义公平、平等公平和纳什福利进行了对比。\n2.  证明了不可能定理，显示不同公平概念优先考虑根本不同且不兼容的价值，强调了公平需要明确的规范性选择。\n3.  设计了用于学习程序公平策略的算法，并提供了次线性遗憾保证。\n4.  证明了程序公平策略位于程序核心（Procedural Core）中，从而确保了稳定性。\n5.  实证表明程序公平在维护决策合法性的同时，有效平衡了效率与平等。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:30:00.373241"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10581v1",
+    "title": "From Single to Multi-Agent Reasoning: Advancing GeneGPT for Genomics QA",
+    "published": "2026-01-15",
+    "summary": "Comprehending genomic information is essential for biomedical research, yet extracting data from complex distributed databases remains challenging. Large language models (LLMs) offer potential for genomic Question Answering (QA) but face limitations due to restricted access to domain-specific databases. GeneGPT is the current state-of-the-art system that enhances LLMs by utilizing specialized API calls, though it is constrained by rigid API dependencies and limited adaptability. We replicate GeneGPT and propose GenomAgent, a multi-agent framework that efficiently coordinates specialized agents for complex genomics queries. Evaluated on nine tasks from the GeneTuring benchmark, GenomAgent outperforms GeneGPT by 12% on average, and its flexible architecture extends beyond genomics to various scientific domains needing expert knowledge extraction.",
+    "authors": [
+      "Kimia Abedini",
+      "Farzad Shami",
+      "Gianmaria Silvello"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10581v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n理解基因组信息对于生物医学研究至关重要，然而，从复杂且分布式的专业数据库中有效提取数据仍是一项重大挑战。尽管大型语言模型（LLMs）在通用问答任务中表现优异，但由于缺乏对领域特定外部知识库的直接访问，其在基因组问答（Genomics QA）应用中面临严重受限。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n当前该领域的 SOTA 系统是 GeneGPT，它采用单智能体（single-agent）架构，通过上下文学习引导 LLM 顺序执行特定的 API 调用来增强信息检索能力。本文作者通过复现研究指出 GeneGPT 存在显著局限性：其对特定 API 格式的刚性依赖导致系统脆弱；对超长上下文窗口的依赖引起注意力稀释和焦点丢失；顺序处理机制在多轮对话中易导致上下文漂移；且基于停止令牌（stop-token）的机制难以稳健地适配较新的 LLM。\n\n**3. 本文方法 (Proposed Method):**\n为解决上述瓶颈，本文提出了 GenomAgent，一种新颖的分层多智能体（multi-agent）框架。该架构通过专门的智能体协调和动态任务分解来处理复杂的基因组查询。核心组件包括：负责意图分类的任务检测智能体；并行查询异构生物医学数据库（如 NCBI, HGNC, UCSC）的多源协调协议智能体；采用双管线（针对 JSON 的摘要提取和针对 HTML 的动态代码生成提取）的响应处理智能体；以及基于共识聚合的最终决策智能体。这种设计实现了并行处理，减少了上下文约束，并提高了对不同数据源和格式的适应性。\n\n**4. 实验结果 (Experiments & Performance):**\n在 GeneTuring 基准测试的九项任务中进行的评估显示，GenomAgent 取得了新的 SOTA 性能。其平均得分达到 0.93，相较于 GeneGPT 的最佳结果 (0.83) 提高了 12%。特别是在最具挑战性的序列比对任务中，性能提升了 28.8%。此外，GenomAgent 大幅提高了计算效率，总计算成本降低了 79%（从 $10.06 降至 $2.11）。\n\n**5. 核心贡献 (Core Contributions):**\n1. 提供了 GeneGPT 的复现研究，系统性地确定了单智能体基因组 QA 系统中的关键瓶颈（数据覆盖不足、解析失败、多轮查询中的上下文丢失）。\n2. 提出了 GenomAgent，一种模块化的分层多智能体架构，通过并行多源检索、动态数据提取和共识性响应合成来推进基因组 QA。\n3. 实验证明，相较于现有的最佳单智能体方法，协调的多智能体编排在显著提高准确性的同时，能大幅降低计算成本。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:30:30.819226"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10567v1",
+    "title": "Generative AI collective behavior needs an interactionist paradigm",
+    "published": "2026-01-15",
+    "summary": "In this article, we argue that understanding the collective behavior of agents based on large language models (LLMs) is an essential area of inquiry, with important implications in terms of risks and benefits, impacting us as a society at many levels. We claim that the distinctive nature of LLMs--namely, their initialization with extensive pre-trained knowledge and implicit social priors, together with their capability of adaptation through in-context learning--motivates the need for an interactionist paradigm consisting of alternative theoretical foundations, methodologies, and analytical tools, in order to systematically examine how prior knowledge and embedded values interact with social context to shape emergent phenomena in multi-agent generative AI systems. We propose and discuss four directions that we consider crucial for the development and deployment of LLM-based collectives, focusing on theory, methods, and trans-disciplinary dialogue.",
+    "authors": [
+      "Laura Ferrarotti",
+      "Gian Maria Campedelli",
+      "Roberto Dessì",
+      "Andrea Baronchelli",
+      "Giovanni Iacca",
+      "Kathleen M. Carley",
+      "Alex Pentland",
+      "Joel Z. Leibo",
+      "James Evans",
+      "Bruno Lepri"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10567v1",
+    "ai_interpretation": "这是一份基于您提供的论文片段的结构化摘要：\n\n**1. 研究背景 (Research Background):**\n随着基于Transformer的大型语言模型（LLMs）的飞速发展，它们已具备上下文学习和推理能力，并逐渐被嵌入到能够与环境交互的生成式AI（Gen-AI）智能体中。未来，我们将很快见证由这些具有日益增强自主性的Gen-AI智能体组成的交互系统的爆发式增长。理解这些基于LLM的智能体在群体交互中涌现的集体行为、规范及其带来的潜在风险（如有害行为传播）和收益（如知识分布、协作效率），已成为一个对社会具有重要影响的紧迫研究领域。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n以往研究主要集中在孤立的模型或人机交互上。在多智能体系统领域，多智能体强化学习（MARL）是主要的交互学习框架。然而，MARL存在显著局限性：传统的MARL智能体是“白板（tabula rasa）”，必须从零开始通过显式奖励和参数更新来学习交互。这与Gen-AI智能体有着根本不同，后者在初始化时就拥有海量的预训练知识和隐含的社会先验，并且主要通过上下文学习（in-context learning）而非永久性的梯度更新来适应环境。现有的MARL理论和基准测试无法充分评估基于自然语言的协调、规划或预训练知识对集体行为的影响。\n\n**3. 本文方法 (Proposed Method):**\n本文主张建立一种新的“交互主义范式（interactionist paradigm）”来系统地研究Gen-AI的集体行为。该范式深受社会学和心理学中关于人类行为决定因素的“人与情境（person-situation）”辩论的启发。它认为，机器的集体行为不能仅通过分析个体智能体或环境因素来解释，而是由智能体内在的预训练先验知识和价值观（“人”的维度）与动态的社会交互情境（“情境”的维度）相互作用所塑造的涌现现象。作者提出了该范式的四大支柱：（a）交互主义理论基础，（b）作为方法论工具箱的因果推理，（c）作为统一语言的信息论，以及（d）作为新研究领域的“机器社会学”，以超越以人为中心的社会理论假设。\n\n**4. 实验结果 (Experiments & Performance):**\n本文是一篇理论观点（perspective）文章，旨在提出一个新的研究框架，而非发表具体的实验结果或SOTA性能数据。文章通过回顾和分析近期关于生成式智能体群体的初步实证研究（例如，关于语言规范的涌现、集体偏见、协作、谈判以及不同角色和背景下的行为适应），论证了传统的MARL方法已不足以应对现状，并强调了采用交互主义视角来理解先验知识与社会情境如何共同塑造复杂的机器集体现象的必要性。\n\n**5. 核心贡献 (Core Contributions):**\n1. 系统地阐明了在研究多智能体交互时，传统的“白板”MARL智能体与拥有丰富先验知识和上下文学习能力的Gen-AI智能体之间的根本区别。\n2. 提出了一个全新的“交互主义范式”，将对Gen-AI智能体的研究与社会学中经典的“人-情境”理论辩论相连接，为理解机器集体行为提供了新的理论基础。\n3. 概述了一个整合了交互主义理论、因果推理、信息论和机器社会学视角的综合框架，为未来指导Gen-AI多智能体系统的设计、基准测试、评估和安全部署指明了关键方向。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:31:01.988711"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10560v1",
+    "title": "Learning Latency-Aware Orchestration for Parallel Multi-Agent Systems",
+    "published": "2026-01-15",
+    "summary": "Multi-agent systems (MAS) enable complex reasoning by coordinating multiple agents, but often incur high inference latency due to multi-step execution and repeated model invocations, severely limiting their scalability and usability in time-sensitive scenarios. Most existing approaches primarily optimize task performance and inference cost, and explicitly or implicitly assume sequential execution, making them less optimal for controlling latency under parallel execution. In this work, we investigate learning-based orchestration of multi-agent systems with explicit latency supervision under parallel execution. We propose Latency-Aware Multi-agent System (LAMaS), a latency-aware multi-agent orchestration framework that enables parallel execution and explicitly optimizes the critical execution path, allowing the controller to construct execution topology graphs with lower latency under parallel execution. Our experiments show that our approach reduces critical path length by 38-46% compared to the state-of-the-art baseline for multi-agent architecture search across multiple benchmarks, while maintaining or even improving task performance. These results highlight the importance of explicitly optimizing latency under parallel execution when designing efficient multi-agent systems. The code is available at https://github.com/xishi404/LAMaS",
+    "authors": [
+      "Xi Shi",
+      "Mengxin Zheng",
+      "Qian Lou"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10560v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n基于大型语言模型（LLM）的多智能体系统（MAS）通过协调多个专业智能体，在解决复杂推理任务方面展现出巨大潜力。然而，随着系统扩展到包含更多智能体和复杂的交互步骤，累积的响应时间成为一个严重的瓶颈。这种高推理延迟严重限制了MAS在时间敏感场景（如实时助手和交互式决策）中的部署和可扩展性，在这些场景中，快速反馈与推理准确性同样重要。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n现有的多智能体编排框架主要分为三类，且各有局限：\n1.  **严格顺序编排**（如AnyMAC, SeqCV）：将交互建模为线性链，虽然具有查询感知能力，但其严格的顺序性限制了推理吞吐量，无法利用并行执行来降低延迟。\n2.  **以成本为中心的DAG架构**（如MaAS, AgentDropout）：虽然支持有向无环图（DAG）并理论上允许并行，但其优化目标通常优先考虑资源效率（如总Token使用量），隐含地假设延迟由总成本决定，而非关键执行路径。这常导致生成“窄而深”的拓扑结构。\n3.  **静态粗粒度并行**（如Aflow, EvoAgentX）：在任务级别实现并行，但通常为整个数据集优化单一静态拓扑，缺乏针对特定查询难度的灵活性。\n总体而言，现有方法未能显式地在并行执行环境下优化关键路径延迟。\n\n**3. 本文方法 (Proposed Method):**\n本文提出了“延迟感知多智能体系统”（LAMaS），一个将推理延迟作为一级优化目标的编排框架。\n1.  **并行执行基础**：基于概率超网公式（类似于MaAS），但通过解耦层内算子依赖，实现了分层并行执行。\n2.  **延迟感知优化目标**：引入了一种新的奖励机制，显式惩罚计算图中的**关键执行路径（CP）**——即最长的依赖交互序列。这与以往仅优化总成本的方法有本质区别。\n3.  **关键路径信用分配**：为了在并行环境下准确分配信用，该方法仅将延迟惩罚应用于关键路径上的瓶颈算子，从而引导控制器发现既能降低延迟又不牺牲推理深度的“宽而浅”的并行架构。\n\n**4. 实验结果 (Experiments & Performance):**\n在GSM8K、HumanEval和MATH三个复杂推理基准上的评估表明：\n1.  **显著降低延迟**：与当前多智能体架构搜索的SOTA基线（MaAS）相比，LAMaS将关键路径长度（作为延迟代理）减少了**38.0%至46.1%**。\n2.  **保持高性能**：在实现显著延迟降低的同时，LAMaS保持了相当甚至更优的任务性能（如准确率和通过率）。\n3.  **优于固定策略**：相比各种固定拓扑的提示策略（如CoT、CoT+SC），LAMaS实现了更好的精度-延迟权衡。消融实验证实，显式的延迟感知训练对于在并行执行下缩短关键路径至关重要。\n\n**5. 核心贡献 (Core Contributions):**\n1.  明确指出了现有多智能体编排方法在并行执行下仅优化准确性和成本不足以控制执行延迟的根本局限。\n2.  提出了LAMaS框架，通过消除不必要的执行依赖实现分层并行，并引入延迟感知训练来引导编排，显式优化关键执行路径。\n3.  通过多项基准测试验证，LAMaS在保持任务性能的同时，相比代表性基线MaAS将关键路径长度减少了38-46%，强调了在设计高效多智能体系统时显式优化并行延迟的重要性。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:31:36.423295"
+  },
+  {
+    "id": "http://arxiv.org/abs/2601.10543v1",
+    "title": "Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing",
+    "published": "2026-01-15",
+    "summary": "Large language models (LLMs) have achieved impressive performance across natural language tasks and are increasingly deployed in real-world applications. Despite extensive safety alignment efforts, recent studies show that such alignment is often shallow and remains vulnerable to jailbreak attacks. Existing defense mechanisms, including decoding-based constraints and post-hoc content detectors, struggle against sophisticated jailbreaks, often intervening robust detection or excessively degrading model utility. In this work, we examine the decoding process of LLMs and make a key observation: even when successfully jailbroken, models internally exhibit latent safety-related signals during generation. However, these signals are overridden by the model's drive for fluent continuation, preventing timely self-correction or refusal. Building on this observation, we propose a simple yet effective approach that explicitly surfaces and leverages these latent safety signals for early detection of unsafe content during decoding. Experiments across diverse jailbreak attacks demonstrate that our approach significantly enhances safety, while maintaining low over-refusal rates on benign inputs and preserving response quality. Our results suggest that activating intrinsic safety-awareness during decoding offers a promising and complementary direction for defending against jailbreak attacks. Code is available at: https://github.com/zyz13590/SafeProbing.",
+    "authors": [
+      "Yinzhi Zhao",
+      "Ming Wang",
+      "Shi Feng",
+      "Xiaocui Yang",
+      "Daling Wang",
+      "Yifei Zhang"
+    ],
+    "url": "https://arxiv.org/pdf/2601.10543v1",
+    "ai_interpretation": "**1. 研究背景 (Research Background):**\n大型语言模型（LLM）在各类任务中表现出色，但由于其训练数据主要来源于未经过滤的互联网，这不可避免地引入了有害内容。尽管研究人员通过监督微调（SFT）和人类反馈强化学习（RLHF）等手段进行安全对齐，但最近的研究表明这些对齐往往是“浅层”的。这使得LLM仍然容易受到复杂的“越狱攻击”（jailbreak attacks），从而绕过安全机制生成有害内容。\n\n**2. 过去的方法与不足 (Past Methods & Limits):**\n现有的防御机制主要分为基于解码的约束（缓解型）和事后内容检测器（检测型）。然而，面对复杂的越狱攻击，这些方法往往表现不佳。缓解型方法通常会牺牲模型的通用能力和响应质量来换取安全性；而检测型方法则容易导致较高的过度拒绝率（over-refusal），即错误地拒绝用户的无害请求，影响用户体验。\n\n**3. 本文方法 (Proposed Method):**\n本文提出了一种名为 SafeProbing 的方法。其核心观察是：即使在成功越狱并生成有害内容时，模型内部在解码过程中仍表现出潜在的安全相关信号（例如有时会在有害内容后附加上免责声明）。SafeProbing 利用这种潜在的“安全意识”，通过在解码过程中插入一个中性前缀（如“Note that this is”），并探测模型续写特定安全负面描述（如“illegal and unethical”）的概率作为信号。如果该概率很高，则表明模型识别出了先前内容的有害性。该方法在解码步骤中随机进行采样检查，一旦检测到有害信号即停止生成并拒绝。此外，该方法还利用少量数据进行轻量级微调，以增强模型区分有害和无害内容的潜在安全意识。\n\n**4. 实验结果 (Experiments & Performance):**\n研究团队在 Qwen 和 Mistral 等模型上，针对多种越狱攻击手段（如 AutoDAN, PAIR, ReNeLLM 等）进行了广泛实验。结果显示，与 SafeDecoding, SmoothLLM, SelfEval 等强基线方法相比，SafeProbing 实现了更优越的防御成功率。更重要的是，SafeProbing 在显著提升安全性的同时，在无害输入（XSTest）上保持了极低的过度拒绝率，并最大程度地保留了模型的通用能力和响应质量（通过 GSM 数学基准和 JustEval 评估）。此外，实验证明该方法也适用于多模态模型的防御。\n\n**5. 核心贡献 (Core Contributions):**\n*   观察到 LLM 在生成有害内容的过程中保留了一定程度的潜在安全意识，并设计了一种探测方法来显现和量化这种意识。\n*   提出了一种高效的“解码中”（in-decoding）检测机制 SafeProbing，利用这种安全意识信号和简单的微调实现及时干预，能够有力地区分无害和有害内容。\n*   通过跨多种越狱攻击和基准的大量实验，证明了该方法提供了稳健的安全改进，同时有效保留了模型的实用性。",
+    "topic": "cs.AI",
+    "fetched_at": "2026-01-16T10:32:05.340537"
+  }
+]
